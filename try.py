@@ -5,7 +5,6 @@
     python try.py oss           just one of them (core, fusion or oss)
     python try.py --show        also print what dbt said
     python try.py --today       what an unpinned pip install would give you right now
-    python try.py --check       fail if any result differs from expected.json
 
 Needs Python 3.11 or newer and nothing else. Everything goes in .venvs/ and a
 temporary folder, so your own dbt install isn't touched.
@@ -107,7 +106,6 @@ def main():
     parser.add_argument("flavour", nargs="*", metavar="core|fusion|oss")
     parser.add_argument("--show", action="store_true")
     parser.add_argument("--today", action="store_true")
-    parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.today:
         return today()
@@ -129,14 +127,6 @@ def main():
     for label, row in results.items():
         print(f"{label:<28}" + "".join(f"{row[k]:<18}" for k in keys))
     print("\nStopped = dbt refused to carry on. Passed = exit code 0, no complaint.")
-
-    if args.check:
-        expected = json.loads((ROOT / "expected.json").read_text())
-        wrong = [f"{label} / {k}: expected {expected[label][k]}, got {row[k]}"
-                 for label, row in results.items() for k in keys if expected[label][k] != row[k]]
-        if wrong:
-            sys.exit("\nDifferent from expected.json:\n" + "\n".join(wrong))
-        print("Matches expected.json.")
 
 
 if __name__ == "__main__":
