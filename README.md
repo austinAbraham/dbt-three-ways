@@ -1,1 +1,64 @@
-# dbt three ways (testing)
+# dbt three ways
+
+`dbt-core`, dbt Fusion and `dbt-oss` have very similar names and quite different opinions about your mistakes.
+
+This repo installs all three next to each other, makes the same four mistakes in each, and shows you who noticed. No warehouse, no account, no credentials. It runs on DuckDB on your own machine.
+
+## Quick start
+
+You need Git and Python 3.11 or newer.
+
+```bash
+git clone https://github.com/austinAbraham/dbt-three-ways
+cd dbt-three-ways
+python3 try.py
+```
+
+On Windows, use `python` instead of `python3`.
+
+The first run downloads all three, so give it a couple of minutes. Each one gets its own virtual environment inside `.venvs/`, so your own dbt install isn't touched.
+
+## Which one is which?
+
+| | Also called | Install | Pinned in |
+|---|---|---|---|
+| **dbt-core** | dbt v1 | `pip install dbt-core` | [`envs/dbt-core.txt`](envs/dbt-core.txt) |
+| **dbt Fusion** | dbt v2, or officially just "dbt" | `pip install dbt` | [`envs/dbt-fusion.txt`](envs/dbt-fusion.txt) |
+| **dbt-oss** | dbt Core v2, for a while | `pip install dbt-oss` | [`envs/dbt-oss.txt`](envs/dbt-oss.txt) |
+
+They need separate environments. Fusion and dbt-oss can't share one.
+
+## The mistakes
+
+| Folder | What's wrong |
+|---|---|
+| [`1-yaml-typo`](mistakes/1-yaml-typo) | `desciption` instead of `description` |
+| [`2-missing-macro`](mistakes/2-missing-macro) | Calls a macro that doesn't exist |
+| [`3-missing-variable`](mistakes/3-missing-variable) | Uses a variable nobody set |
+| [`4-missing-column`](mistakes/4-missing-column) | Selects `amuont` instead of `amount` |
+
+Each one is copied over a clean copy of [`project/`](project) in a temporary folder, so they never pile up. For the column check, Fusion and dbt-oss also get `--static-analysis strict`, which dbt-core doesn't have.
+
+## Other things to try
+
+```bash
+python3 try.py oss       # just one of them: core, fusion or oss
+python3 try.py --show    # print everything dbt said
+python3 try.py --today   # which version an unpinned install would pick right now
+```
+
+## Why 2 February 2027 matters
+
+Today, `pip install dbt-core` gives you v1. [dbt's docs](https://docs.getdbt.com/docs/dbt/dbt-namespace-migration) say that from 2 February 2027, the same command with no version pinned will give you dbt-oss. Unpinned `dbt-snowflake`, `dbt-bigquery` and `dbt-redshift` will bring in the full v2.
+
+Run `python3 try.py --today` before and after that date and compare. If you want to stay on v1, pin it:
+
+```
+dbt-core==1.12.8
+```
+
+## Licence
+
+The code in this repo is MIT. The three dbts have their own licences: `dbt-core` and `dbt-oss` are Apache 2.0, and Fusion is partly proprietary. This repo doesn't include any of them, it only installs them from PyPI. I'm not affiliated with dbt Labs.
+
+Made by Austin for [Totally “Normal” Data](https://totallynormaldata.substack.com). Question the data.

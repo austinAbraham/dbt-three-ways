@@ -4,3 +4,4 @@ target/
 logs/
 *.duckdb
 .user.yml
+results.txt

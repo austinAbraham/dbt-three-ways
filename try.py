@@ -7,7 +7,7 @@
     python try.py --today       what an unpinned pip install would give you right now
     python try.py --check       fail if any result differs from expected.json
 
-Needs Python 3.10 to 3.13 and nothing else. Everything goes in .venvs/ and a
+Needs Python 3.11 or newer and nothing else. Everything goes in .venvs/ and a
 temporary folder, so your own dbt install isn't touched.
 """
 import argparse
@@ -101,6 +101,8 @@ def today():
 
 
 def main():
+    if sys.version_info < (3, 11):
+        sys.exit(f"This needs Python 3.11 or newer. You ran it with {sys.version.split()[0]}.")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("flavour", nargs="*", metavar="core|fusion|oss")
     parser.add_argument("--show", action="store_true")
