@@ -1,4 +1,4 @@
 select
     id,
-    amount
+    amuont
 from {{ ref('orders') }}
