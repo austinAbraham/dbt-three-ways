@@ -39,6 +39,29 @@ They need separate environments. Fusion and dbt-oss can't share one.
 
 Each one is copied over a clean copy of [`project/`](project) in a temporary folder, so they never pile up. For the column check, Fusion and dbt-oss also get `--static-analysis strict`, which dbt-core doesn't have.
 
+## What happened when I ran it
+
+30 December 2026, with dbt-core 1.12.8, Fusion 2.0.20 and dbt-oss 2.0.15. Linux, Mac and Windows all gave the same results.
+
+| | dbt-core | dbt Fusion | dbt-oss |
+|---|---|---|---|
+| No mistakes: build | Passed | Passed | Passed |
+| YAML typo: parse | Passed | Stopped | Stopped |
+| Missing macro: parse | Passed | Stopped | Stopped |
+| Missing variable: parse | Passed | Passed | Passed |
+| Missing variable: compile | Stopped | Stopped | Stopped |
+| Missing column: compile (strict for v2) | Passed | Stopped | Warned, passed |
+| Missing column: run | Stopped | Stopped | Stopped |
+
+**Stopped** means dbt refused to carry on. **Passed** means exit code 0 and no complaint.
+
+Two rows to look at twice:
+
+- In strict mode, Fusion finds the missing column before anything is built. dbt-oss prints a warning that the check didn't run, then exits 0, so a CI job would go green.
+- The last row is a plain `dbt run`, without strict mode. All three send the query, and it's DuckDB that says no.
+
+The full output is in the [Actions tab](https://github.com/austinAbraham/dbt-three-ways/actions).
+
 ## Other things to try
 
 ```bash
