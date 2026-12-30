@@ -34,7 +34,7 @@ They need separate environments. Fusion and dbt-oss can't share one.
 |---|---|
 | [`1-yaml-typo`](mistakes/1-yaml-typo) | `desciption` instead of `description` |
 | [`2-missing-macro`](mistakes/2-missing-macro) | Calls a macro that doesn't exist |
-| [`3-missing-variable`](mistakes/3-missing-variable) | Uses a variable nobody set |
+| [`3-missing-variable`](mistakes/3-missing-variable) | Uses a variable nobody set. This is [the exact example from dbt's docs](https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) |
 | [`4-missing-column`](mistakes/4-missing-column) | Selects `amuont` instead of `amount` |
 
 Each one is copied over a clean copy of [`project/`](project) in a temporary folder, so they never pile up. For the column check, Fusion and dbt-oss also get `--static-analysis strict`, which dbt-core doesn't have.
