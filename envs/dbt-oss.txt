@@ -1,0 +1,2 @@
+# dbt-oss, the fully open source build of v2. Rust, Apache 2.0.
+dbt-oss==2.0.15

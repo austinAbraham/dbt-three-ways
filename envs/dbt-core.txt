@@ -1,0 +1,3 @@
+# dbt-core, also called dbt v1. Python, Apache 2.0.
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
