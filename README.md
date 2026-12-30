@@ -62,6 +62,52 @@ Two rows to look at twice:
 
 The full output is in the [Actions tab](https://github.com/austinAbraham/dbt-three-ways/actions).
 
+## See the real output
+
+`try.py` runs dbt for you and collects the results. To see exactly what dbt prints, colours and all, run it yourself on the `missing-column` branch. It's the same project with [one word misspelt](https://github.com/austinAbraham/dbt-three-ways/compare/main...missing-column): `amuont` instead of `amount`.
+
+Run `python3 try.py` once first, because that installs all three. Then switch branch:
+
+```bash
+git switch missing-column
+cd project
+```
+
+**dbt Fusion** stops before anything is built:
+
+```bash
+source ../.venvs/fusion/bin/activate
+dbt compile --static-analysis strict
+```
+
+**dbt-oss** warns you that it didn't check, then passes. The `0` at the end is what your CI would see:
+
+```bash
+source ../.venvs/oss/bin/activate
+dbt compile --static-analysis strict
+echo $?
+```
+
+**dbt-core** only finds out when the database says no:
+
+```bash
+source ../.venvs/core/bin/activate
+dbt run
+```
+
+Fix the typo in `models/revenue.sql` and run them again to see all three pass. When you're done, undo your changes and go back:
+
+```bash
+deactivate
+git restore .
+cd ..
+git switch main
+```
+
+On Windows PowerShell, use `..\.venvs\fusion\Scripts\Activate.ps1` instead of the `source` line, and `$LASTEXITCODE` instead of `echo $?`.
+
+Run `try.py` from `main`. On the other branch, its "No mistakes" row has a mistake in it.
+
 ## Other things to try
 
 ```bash
